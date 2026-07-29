@@ -11,8 +11,11 @@
  * - 날짜 계산기 (날짜 차이, 오늘 기준 계산)
  * 
  * @author QKit Team
- * @version 2.0.0
+ * @version 1.2.0
  */
+
+/** 메모를 chrome.storage.local 에 저장할 때 쓰는 키 */
+const MEMO_STORAGE_KEY = 'qkit_memo';
 
 class QKitSidePanel {
   /**
@@ -54,6 +57,7 @@ class QKitSidePanel {
       countInput: document.getElementById('count-input'),
       charsWithSpace: document.getElementById('chars-with-space'),
       charsNoSpace: document.getElementById('chars-no-space'),
+      codePointCount: document.getElementById('code-point-count'),
       byteCount: document.getElementById('byte-count'),
       
       // 메모 관련 요소들
@@ -92,6 +96,7 @@ class QKitSidePanel {
     this.initializeAccordion();
     this.initializeDateInputs();
     this.startTimeUpdates();
+    this.restoreMemo();
   }
 
   // ==================== 아코디언 기능 ====================
@@ -146,12 +151,12 @@ class QKitSidePanel {
    */
   setupTextConversionListeners() {
     this.elements.fullToHalfBtn.addEventListener('click', () => {
-      const result = toHalfWidth(this.elements.convertInput.value);
+      const result = TextConverter.toHalfWidth(this.elements.convertInput.value);
       this.elements.convertResult.value = result;
     });
 
     this.elements.halfToFullBtn.addEventListener('click', () => {
-      const result = toFullWidth(this.elements.convertInput.value);
+      const result = TextConverter.toFullWidth(this.elements.convertInput.value);
       this.elements.convertResult.value = result;
     });
   }
@@ -263,9 +268,10 @@ class QKitSidePanel {
   setupCharacterCountListeners() {
     this.elements.countInput.addEventListener('input', () => {
       const text = this.elements.countInput.value;
-      this.elements.charsWithSpace.textContent = countCharsWithSpace(text);
-      this.elements.charsNoSpace.textContent = countCharsNoSpace(text);
-      this.elements.byteCount.textContent = countBytes(text);
+      this.elements.charsWithSpace.textContent = TextCounter.countWithSpaces(text);
+      this.elements.charsNoSpace.textContent = TextCounter.countWithoutSpaces(text);
+      this.elements.codePointCount.textContent = TextCounter.countCodePoints(text);
+      this.elements.byteCount.textContent = TextCounter.countBytes(text);
     });
   }
 
@@ -277,20 +283,55 @@ class QKitSidePanel {
    */
   setupMemoListeners() {
     this.elements.memoText.addEventListener('input', () => {
-      const count = this.elements.memoText.value.length;
-      this.elements.memoCount.textContent = count;
-      this.updateMemoCountColor(count);
+      this.refreshMemoCount();
+      this.saveMemo();
     });
   }
 
   /**
+   * 저장된 메모를 불러옵니다.
+   * 사이드패널은 닫으면 문서가 내려가므로, 저장하지 않으면 메모가 사라진다.
+   */
+  restoreMemo() {
+    chrome.storage.local.get(MEMO_STORAGE_KEY, (stored) => {
+      if (chrome.runtime.lastError) {
+        console.error('Failed to restore memo:', chrome.runtime.lastError);
+        return;
+      }
+      this.elements.memoText.value = stored[MEMO_STORAGE_KEY] || '';
+      this.refreshMemoCount();
+    });
+  }
+
+  /**
+   * 메모를 저장합니다.
+   * 입력할 때마다 쓰지 않도록 짧게 묶어서(debounce) 저장합니다.
+   */
+  saveMemo() {
+    clearTimeout(this.memoSaveTimer);
+    this.memoSaveTimer = setTimeout(() => {
+      chrome.storage.local.set({ [MEMO_STORAGE_KEY]: this.elements.memoText.value });
+    }, 300);
+  }
+
+  /**
+   * 메모 글자 수 표시와 색상을 현재 값 기준으로 갱신합니다.
+   */
+  refreshMemoCount() {
+    const count = this.elements.memoText.value.length;
+    this.elements.memoCount.textContent = count;
+    this.updateMemoCountColor(count);
+  }
+
+  /**
    * 메모 문자 수에 따라 색상을 업데이트합니다.
+   * 입력 상한은 textarea 의 maxlength(1000자)가 강제한다.
    * @param {number} count - 현재 문자 수
    */
   updateMemoCountColor(count) {
     const countElement = this.elements.memoCount;
     if (count > 900) {
-      countElement.style.color = '#dc2626'; // 빨간색 (1000자 초과)
+      countElement.style.color = '#dc2626'; // 빨간색 (상한까지 100자 이하)
     } else if (count > 800) {
       countElement.style.color = '#ea580c'; // 주황색 (800자 초과)
     } else {
@@ -307,9 +348,9 @@ class QKitSidePanel {
   setupDateCalculatorListeners() {
     // 오늘 기준 날짜 계산
     this.elements.addDaysBtn.addEventListener('click', () => {
-      const days = parseInt(this.elements.addDaysInput.value) || 0;
+      const days = parseInt(this.elements.addDaysInput.value, 10) || 0;
       const timezone = this.elements.timezoneSelect.value;
-      const result = calcDateFromToday(days, timezone);
+      const result = DateCalculator.calcFromToday(days, timezone);
       this.elements.addDaysResult.textContent = result;
     });
 
