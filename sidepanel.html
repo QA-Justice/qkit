@@ -4,33 +4,40 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>QKit - QA Toolkit</title>
-  <link rel="stylesheet" href="sidepanel.css">
+  <link rel="stylesheet" href="sidepanel.css?v=shopvibe-2">
 </head>
 <body>
   <div class="container">
+    <header class="app-header">
+      <p class="eyebrow">TESTING UTILITY / 01</p>
+      <h1>QKit</h1>
+      <p class="subtitle">Small tools for faster, clearer testing.</p>
+    </header>
+
     <!-- Accordion Navigation -->
-    <div class="accordion-btns">
+    <nav class="accordion-btns" aria-label="QKit tools">
       <button class="accordion-btn active" id="btn-convert">
-        <span>🔤</span>
+        <span>01</span>
         <span>Convert</span>
       </button>
       <button class="accordion-btn" id="btn-timeurl">
-        <span>🕒</span>
+        <span>02</span>
         <span>Time</span>
       </button>
       <button class="accordion-btn" id="btn-count">
-        <span>📝</span>
+        <span>03</span>
         <span>Count</span>
       </button>
       <button class="accordion-btn" id="btn-date">
-        <span>📅</span>
+        <span>04</span>
         <span>Date</span>
       </button>
-    </div>
+    </nav>
 
     <!-- Convert Section -->
     <div class="accordion-section active" id="section-convert">
-      <h3 class="section-title">🔤 Full-width / Half-width Conversion</h3>
+      <p class="section-index">01 / CONVERT</p>
+      <h2 class="section-title">Full-width / Half-width</h2>
       
       <div class="form-group">
         <label class="form-label">Input Text</label>
@@ -50,7 +57,8 @@
 
     <!-- Time Section -->
     <div class="accordion-section" id="section-timeurl">
-      <h3 class="section-title">🕒 Time</h3>
+      <p class="section-index">02 / TIME</p>
+      <h2 class="section-title">Time & Memo</h2>
       
       <div class="form-group">
         <label class="form-label">Timezone</label>
@@ -72,7 +80,7 @@
 
       <!-- Memo Section -->
       <div class="form-group">
-        <label class="form-label">📝 Memo</label>
+        <label class="form-label">Memo</label>
         <textarea id="memo-text" placeholder="Write your memo here..." maxlength="1000"></textarea>
         <div class="memo-count">
           <span id="memo-count">0</span> / 1000 characters
@@ -82,7 +90,8 @@
 
     <!-- Character Count Section -->
     <div class="accordion-section" id="section-count">
-      <h3 class="section-title">📝 Character & Byte Count</h3>
+      <p class="section-index">03 / COUNT</p>
+      <h2 class="section-title">Character & Byte Count</h2>
       
       <div class="form-group">
         <label class="form-label">Input Text</label>
@@ -99,7 +108,8 @@
 
     <!-- Date Calculator Section -->
     <div class="accordion-section" id="section-date">
-      <h3 class="section-title">📅 Date Calculator</h3>
+      <p class="section-index">04 / DATE</p>
+      <h2 class="section-title">Date Calculator</h2>
       
       <div class="form-group">
         <label class="form-label">Today ± N days</label>
@@ -131,12 +141,12 @@
 
   <div class="donate-container">
     <a href="https://www.buymeacoffee.com/justice_tia" target="_blank" class="donate-btn">
-    ☕ Buy me a coffee 😋
+    Buy me a coffee
    </a>
   </div>
   </div>
 
   <script src="utils.js"></script>
-  <script src="sidepanel.js"></script>
+  <script src="sidepanel.js?v=shopvibe-1"></script>
 </body>
-</html> 
+</html>

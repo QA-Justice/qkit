@@ -11,7 +11,7 @@
  * - 날짜 계산기 (날짜 차이, 오늘 기준 계산)
  * 
  * @author QKit Team
- * @version 1.2.0
+ * @version 1.2.1
  */
 
 /** 메모를 chrome.storage.local 에 저장할 때 쓰는 키 */
@@ -116,31 +116,25 @@ class QKitSidePanel {
    */
   initializeAccordion() {
     this.elements.accordionBtns.forEach(({btn, section}, index) => {
-      if (index === 0) {
-        btn.classList.add('active');
-        section.style.display = 'block';
-      } else {
-        btn.classList.remove('active');
-        section.style.display = 'none';
-      }
+      const isSelected = index === 0;
+      btn.classList.toggle('active', isSelected);
+      btn.setAttribute('aria-selected', String(isSelected));
+      section.style.display = isSelected ? 'block' : 'none';
     });
   }
 
   /**
-   * 아코디언 섹션을 토글합니다.
+   * 선택한 도구 섹션만 표시합니다.
    * @param {HTMLElement} btn - 클릭된 버튼 요소
-   * @param {HTMLElement} section - 토글할 섹션 요소
+   * @param {HTMLElement} section - 표시할 섹션 요소
    */
   toggleAccordionSection(btn, section) {
-    const isActive = btn.classList.contains('active');
-    
-    if (isActive) {
-      btn.classList.remove('active');
-      section.style.display = 'none';
-    } else {
-      btn.classList.add('active');
-      section.style.display = 'block';
-    }
+    this.elements.accordionBtns.forEach(({ btn: itemBtn, section: itemSection }) => {
+      const isSelected = itemBtn === btn;
+      itemBtn.classList.toggle('active', isSelected);
+      itemBtn.setAttribute('aria-selected', String(isSelected));
+      itemSection.style.display = isSelected ? 'block' : 'none';
+    });
   }
 
   // ==================== 텍스트 변환 기능 ====================

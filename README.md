@@ -11,7 +11,7 @@ QA를 위한 크롬 확장앱입니다!
 
 ---
 
-![Version](https://img.shields.io/badge/Version-1.2.0-orange.svg)  
+![Version](https://img.shields.io/badge/Version-1.2.1-orange.svg)
 ![License](https://img.shields.io/badge/License-MIT-green.svg)
 
 ---
