@@ -364,28 +364,23 @@ class QKitSidePanel {
 
   /**
    * 날짜 입력 필드들을 초기화합니다.
-   * localStorage에서 저장된 날짜를 불러오고, 이벤트 리스너를 설정합니다.
+   * 사용자의 시스템 로컬 타임존을 기준으로 두 필드를 오늘 날짜로 설정합니다.
    */
   initializeDateInputs() {
-    const today = new Date().toISOString().split('T')[0];
-    
-    // localStorage에서 이전에 선택한 날짜들을 불러오기
-    const savedDate1 = localStorage.getItem('qkit_date1');
-    const savedDate2 = localStorage.getItem('qkit_date2');
-    
-    // 저장된 날짜가 있으면 사용하고, 없으면 오늘 날짜 사용
-    this.elements.date1.value = savedDate1 || today;
-    this.elements.date2.value = savedDate2 || today;
-    
-    // 날짜 변경 시 localStorage에 저장하고 자동 검증하는 이벤트 리스너 추가
+    const today = DateCalculator.formatDate(
+      DateCalculator.getTodayInTimezone('local')
+    );
+
+    this.elements.date1.value = today;
+    this.elements.date2.value = today;
+
+    // 날짜 변경 시 순서와 end date의 최소값을 자동 검증
     this.elements.date1.addEventListener('change', () => {
-      localStorage.setItem('qkit_date1', this.elements.date1.value);
       this.updateEndDateMinValue(); // end date 최소값 업데이트
       this.validateDateOrder();
     });
     
     this.elements.date2.addEventListener('change', () => {
-      localStorage.setItem('qkit_date2', this.elements.date2.value);
       this.validateDateOrder();
     });
     
@@ -413,7 +408,6 @@ class QKitSidePanel {
       // end date가 start date보다 작으면 start date로 설정
       if (endDate < startDate) {
         this.elements.date2.value = date1;
-        localStorage.setItem('qkit_date2', date1);
         
         // 사용자에게 시각적 피드백 제공
         this.showDateOrderNotification();
@@ -459,7 +453,6 @@ class QKitSidePanel {
       const currentEndDate = this.elements.date2.value;
       if (currentEndDate && currentEndDate < date1) {
         this.elements.date2.value = date1;
-        localStorage.setItem('qkit_date2', date1);
       }
     }
   }

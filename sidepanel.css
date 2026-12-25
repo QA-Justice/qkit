@@ -88,8 +88,7 @@ select { font: inherit; }
   pointer-events: none;
 }
 
-.eyebrow,
-.section-index {
+.eyebrow {
   position: relative;
   z-index: 1;
   display: inline-flex;
@@ -154,7 +153,6 @@ h1 {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: var(--sp-1);
   transition: background var(--motion), color var(--motion), transform var(--motion);
 }
 
@@ -163,18 +161,11 @@ h1 {
 .accordion-btn:active { transform: scale(.98); }
 .accordion-btn:focus-visible { outline: 3px solid rgb(34 211 238 / .24); outline-offset: 1px; }
 
-.accordion-btn span:first-child {
-  font-family: var(--font-mono);
-  font-size: 9px;
-  line-height: 1;
-  opacity: .75;
-}
-
-.accordion-btn span:last-child {
+.accordion-btn span {
   overflow: hidden;
   max-width: 100%;
-  font-size: 11px;
-  font-weight: 700;
+  font-size: 14px;
+  font-weight: 800;
   line-height: 1.2;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -196,11 +187,6 @@ h1 {
 @keyframes section-in {
   from { opacity: 0; transform: translateY(4px); }
   to { opacity: 1; transform: translateY(0); }
-}
-
-.section-index {
-  margin-bottom: var(--sp-2);
-  color: var(--primary-active);
 }
 
 .section-title {
@@ -396,7 +382,7 @@ input::placeholder { color: var(--text-tertiary); }
   .accordion-section { padding: var(--sp-4); }
   .section-title { margin-bottom: var(--sp-5); font-size: 21px; }
   .accordion-btn { min-height: 54px; }
-  .accordion-btn span:last-child { font-size: 10px; }
+  .accordion-btn span { font-size: 13px; }
   .btn { padding-inline: var(--sp-3); font-size: 12px; }
   .date-inputs { flex-wrap: wrap; }
   .date-inputs > .date-picker-container { flex-basis: calc(50% - 16px); }
